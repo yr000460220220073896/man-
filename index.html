@@ -1,0 +1,103 @@
+# Simple AI Chatbot
+import random
+import time
+
+class SimpleChatbot:
+    def __init__(self):
+        self.name = "AI Assistant"
+        self.greetings = ["Hello!", "Hi!", "Namaste!", "Hey!"]
+        self.responses = {
+            'greeting': [
+                "Hello! I'm here to help you. What do you need?",
+                "Hi there! How can I assist you today?",
+                "Namaste! What can I do for you?"
+            ],
+            'name': [
+                "I'm an AI assistant created to help you with studies, coding, and more.",
+                "I'm here to make your learning easier and more fun!"
+            ],
+            'help': [
+                "I can help with:\n• Homework and studies\n• Coding projects\n• Flashcards\n• Explaining concepts\n• Math problems\n• General knowledge",
+                "Available commands: 'help', 'about', 'math', 'joke', 'quit'"
+            ],
+            'about': [
+                "I'm designed to help Indian students learn better. Feel free to ask me anything!",
+                "Your friendly AI assistant for studies and fun!"
+            ],
+            'math': [
+                "Sure! I can calculate basic math. Try: '5 + 3', '10 * 8', or '20 / 4'",
+                "Let me solve that for you. What math problem do you have?"
+            ],
+            'joke': [
+                "Why don't scientists trust atoms? Because they make up everything!",
+                "Why did the scarecrow win an award? He was outstanding in his field!"
+            ]
+        }
+
+    def get_response(self, user_input):
+        """Get appropriate response based on input"""
+        user_input = user_input.lower().strip()
+        
+        if any(word in user_input for word in ['hello', 'hi', 'hey']):
+            return random.choice(self.responses['greeting'])
+        
+        elif 'your name' in user_input or 'who are you' in user_input:
+            return random.choice(self.responses['name'])
+        
+        elif 'help' in user_input or 'commands' in user_input:
+            return random.choice(self.responses['help'])
+        
+        elif 'about you' in user_input or 'tell me about' in user_input:
+            return random.choice(self.responses['about'])
+        
+        elif any(math in user_input for math in ['+', '-', '*', '/']):
+            return random.choice(self.responses['math'])
+        
+        elif 'joke' in user_input or 'funny' in user_input:
+            return random.choice(self.responses['joke'])
+        
+        else:
+            return "I'm here to help! Try asking for 'help' to see what I can do."
+
+    def chat(self):
+        """Main chat interface"""
+        print("\n" + "="*50)
+        print("🤖 AI CHATBOT STARTED!")
+        print("="*50)
+        print("Type 'quit' or 'exit' to end")
+        print("Type 'help' for commands\n")
+        
+        print(f"AI: {random.choice(self.greetings)} I'm your AI Assistant!")
+        print("You: hi there!\n")
+        
+        while True:
+            try:
+                user_input = input("You: ").strip()
+                
+                if user_input.lower() in ['quit', 'exit', 'bye']:
+                    print("\nAI: Goodbye! Have a great day! 👋")
+                    break
+                
+                if user_input.lower() == 'help':
+                    print("\nAI: Available commands:\n" + 
+                          "• help - Show this help\n" +
+                          "• about - About me\n" +
+                          "• math - Math calculations\n" +
+                          "• joke - Get a joke\n" +
+                          "• quit - End chat\n")
+                    print("AI: What would you like to know? 🤔\n")
+                    continue
+                
+                print("AI: ", end="")
+                response = self.get_response(user_input)
+                print(response)
+                print()
+                
+            except KeyboardInterrupt:
+                print("\n\nAI: Chat ended. Take care! 👋")
+                break
+
+# Run the chatbot
+if __name__ == "__main__":
+    chatbot = SimpleChatbot()
+    chatbot.chat()
